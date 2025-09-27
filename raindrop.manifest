@@ -1,0 +1,19 @@
+application "primary-intake-agent" {
+  service "intake-service" {
+    visibility = "private"
+  }
+
+  service "gateway-service" {
+    visibility = "private"
+  }
+
+  smartmemory "agent-memory" {}
+
+  env "HUME_API_KEY" {
+    secret = true
+  }
+
+  env "SAMBA_API_KEY" {
+    secret = true
+  }
+}
